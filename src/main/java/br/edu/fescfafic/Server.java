@@ -7,18 +7,12 @@ public class Server {
     public static void main(String[] args) {
         try {
             LocateRegistry.createRegistry(1099);
-            System.out.println("Registro RMI criado na porta 1099");
+            INotasAluno service = new NotasAlunoService();
+            Naming.rebind("NotasAlunoService", service);
 
-            INotasAluno notasAluno = new NotasAlunoService();
-
-            Naming.rebind("rmi://localhost:1099/NotasAlunoService", notasAluno);
-            System.out.println("Serviço de Notas registrado!");
-            System.out.println("Servidor RMI rodando...");
-
+            System.out.println("Servidor RMI rodando na porta 1099...");
         } catch (Exception e) {
-            System.err.println("Erro no servidor: " + e.getMessage());
             e.printStackTrace();
         }
     }
-
 }
